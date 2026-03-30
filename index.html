@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>照片新古典純音樂生成器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <p class="eyebrow">Photo to Neoclassical Music</p>
+      <h1>上傳一張照片，生成一段約 30 秒的新古典純音樂</h1>
+      <p class="intro">
+        程式會先讀取畫面的色彩、明暗、對比、冷暖與紋理節奏，再把畫面特色轉成偏鋼琴與弦樂感的新古典純音樂。
+      </p>
+    </section>
+
+    <section class="workspace">
+      <div class="panel uploader-panel">
+        <label class="upload-card" for="imageInput">
+          <span class="upload-title">選擇照片</span>
+          <span class="upload-hint">支援 JPG、PNG、WEBP。適合公開放上網頁俾任何人直接上傳使用。</span>
+          <input id="imageInput" type="file" accept="image/*">
+        </label>
+
+        <div class="preview-frame">
+          <img id="previewImage" alt="圖片預覽">
+          <div id="emptyPreview" class="empty-preview">等待你的照片</div>
+        </div>
+
+        <label class="style-field" for="stylePrompt">
+          <span class="style-label">音樂印象提示</span>
+          <textarea id="stylePrompt" rows="3" placeholder="例如：新古典、柔和鋼琴、室內樂、微冷、克制、電影感"></textarea>
+        </label>
+
+        <button id="generateButton" class="primary-button" disabled>生成新古典純音樂</button>
+        <p id="statusText" class="status-text">請先上傳一張照片。</p>
+        <p class="helper-text">程式會先分析色彩、明暗與紋理，再用 Python 合成約 30 秒的新古典純音樂 WAV。</p>
+      </div>
+
+      <div class="panel result-panel">
+        <div class="analysis-head">
+          <div>
+            <p class="section-kicker">畫面分析</p>
+            <h2 id="musicTitle">尚未生成</h2>
+          </div>
+          <span id="moodBadge" class="mood-badge">待分析</span>
+        </div>
+
+        <p id="musicDescription" class="description">
+          上傳圖片後，這裡會顯示畫面印象與對應的新古典音樂設計。
+        </p>
+
+        <div id="featureChips" class="feature-chips"></div>
+
+        <div class="player-card">
+          <audio id="audioPlayer" controls></audio>
+          <div class="player-actions">
+            <button id="playInlineButton" class="secondary-button" disabled>網頁直接播放</button>
+            <button id="stopInlineButton" class="secondary-button" disabled>停止</button>
+          </div>
+          <a id="downloadLink" class="download-link" download="neoclassical-photo-track.wav">下載 WAV</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
